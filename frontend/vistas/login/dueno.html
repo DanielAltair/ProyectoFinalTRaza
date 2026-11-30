@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acceso Comercios | T-Raza</title>
+  <link rel="stylesheet" href="../../css/shared/comun.css">
+  <link rel="stylesheet" href="../../css/dueno/login-dueno.css">
+</head>
+<body class="traza-login-page">
+
+  <main class="traza-login-contenedor">
+    <div class="traza-login-card">
+
+      <!-- Bloque 1: Identidad visual (arriba en móvil, izquierda en PC) -->
+      <section class="traza-login-marca" aria-label="Información de T-Raza Comercios">
+        <div class="traza-toldo" aria-hidden="true"></div>
+
+        <div class="traza-login-marca-contenido">
+          <img
+            src="../../img/logo-traza.jpg"
+            alt="Logotipo de T-Raza"
+            class="traza-login-logo"
+            width="96"
+            height="96"
+          >
+          <p class="traza-login-badge">Panel de Comercio</p>
+          <h1>Gestiona tus locales y tu carta en vivo</h1>
+          <p class="traza-login-desc">
+            Actualiza disponibilidad, formatos y establecimientos al instante desde el móvil o el ordenador.
+          </p>
+        </div>
+      </section>
+
+      <!-- Bloque 2: Formulario de acceso (abajo en móvil, derecha en PC) -->
+      <section class="traza-login-form-bloque" aria-labelledby="titulo-login">
+        <header class="traza-login-form-header">
+          <h2 id="titulo-login">Iniciar sesión</h2>
+          <p>Accede con tu cuenta de propietario de T-Raza.</p>
+        </header>
+
+        <form class="traza-form" action="#" method="post">
+          <div class="traza-campo">
+            <label for="login-email">Correo electrónico</label>
+            <input
+              type="email"
+              id="login-email"
+              name="email"
+              placeholder="dueno@tuesquina.es"
+              autocomplete="email"
+              required
+            >
+          </div>
+
+          <div class="traza-campo">
+            <label for="login-password">Contraseña</label>
+            <input
+              type="password"
+              id="login-password"
+              name="password"
+              placeholder="Introduce tu contraseña"
+              autocomplete="current-password"
+              required
+            >
+          </div>
+
+          <!-- Zona preparada para futuros errores del backend -->
+          <div class="traza-alerta-error" role="alert" aria-live="polite" hidden>
+            Correo o contraseña incorrectos.
+          </div>
+
+          <button type="submit" class="traza-btn">Entrar al Panel</button>
+        </form>
+
+        <footer class="traza-login-pie">
+          <p>¿Aún no has registrado tu negocio? <a href="#">Solicitar alta de comercio</a></p>
+        </footer>
+      </section>
+
+    </div>
+  </main>
+
+</body>
+</html>

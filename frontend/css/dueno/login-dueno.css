@@ -1,0 +1,184 @@
+/* Fondo general y centrado */
+.traza-login-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: radial-gradient(circle at top right, #f3ece9 0%, var(--traza-fondo) 60%);
+}
+
+.traza-login-contenedor {
+  width: 100%;
+  max-width: 440px;
+}
+
+/* Tarjeta principal (1 columna en móvil) */
+.traza-login-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  background-color: var(--traza-tarjeta);
+  border-radius: var(--traza-radio-card);
+  overflow: hidden;
+  box-shadow: var(--traza-sombra);
+  border: 1px solid var(--traza-piedra-borde);
+}
+
+/* Bloque de marca burdeos */
+.traza-login-marca {
+  background-color: var(--traza-burdeos);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+
+.traza-login-marca-contenido {
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+}
+
+.traza-login-logo {
+  width: 84px;
+  height: 84px;
+  border-radius: 20px;
+  object-fit: cover;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.traza-login-badge {
+  margin: 0;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--traza-radio-pill);
+  background-color: rgba(211, 189, 146, 0.2);
+  color: var(--traza-dorado);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.traza-login-marca h1 {
+  margin: 0;
+  font-size: 1.4rem;
+  line-height: 1.25;
+}
+
+.traza-login-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #e6d7d5;
+  max-width: 34ch;
+}
+
+/* Bloque del formulario */
+.traza-login-form-bloque {
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.traza-login-form-header h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.45rem;
+  color: var(--traza-burdeos);
+}
+
+.traza-login-form-header p {
+  margin: 0;
+  color: var(--traza-texto-suave);
+  font-size: 0.95rem;
+}
+
+.traza-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.traza-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.traza-campo label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--traza-texto);
+}
+
+.traza-campo input {
+  width: 100%;
+  padding: 0.75rem 0.95rem;
+  border: 1.5px solid var(--traza-piedra-borde);
+  border-radius: var(--traza-radio-input);
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--traza-texto);
+  background-color: var(--traza-tarjeta);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.traza-campo input:focus {
+  border-color: var(--traza-burdeos);
+  background-color: #fffdfd;
+}
+
+.traza-alerta-error {
+  padding: 0.75rem 1rem;
+  border-radius: var(--traza-radio-input);
+  background-color: #fdeceb;
+  color: var(--traza-error);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.traza-login-pie {
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--traza-texto-suave);
+}
+
+.traza-login-pie p {
+  margin: 0;
+}
+
+.traza-login-pie a {
+  color: var(--traza-burdeos);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Salto a Escritorio: tarjeta partida en 2 columnas */
+@media (min-width: 768px) {
+  .traza-login-contenedor {
+    max-width: 880px;
+  }
+
+  .traza-login-card {
+    grid-template-columns: 1fr 1.1fr;
+    min-height: 500px;
+  }
+
+  .traza-login-marca-contenido {
+    flex: 1;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    padding: 2.5rem;
+  }
+
+  .traza-login-marca h1 {
+    font-size: 1.85rem;
+  }
+
+  .traza-login-form-bloque {
+    padding: 2.75rem 2.5rem;
+  }
+}
