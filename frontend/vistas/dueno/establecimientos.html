@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis Establecimientos | Panel T-Raza</title>
+  <link rel="stylesheet" href="../../css/shared/comun.css">
+  <link rel="stylesheet" href="../../css/dueno/establecimientos.css">
+</head>
+<body class="traza-panel-page">
+
+  <!-- Cabecera del panel de comercio -->
+  <header class="traza-topbar">
+    <div class="traza-topbar-inner">
+      <a href="establecimientos.html" class="traza-topbar-marca">
+        <img
+          src="../../img/logo-traza.jpg"
+          alt="T-Raza"
+          width="44"
+          height="44"
+          class="traza-topbar-logo"
+        >
+        <div>
+          <span class="traza-topbar-nombre">T-Raza</span>
+          <span class="traza-topbar-sub">Panel de Comercio</span>
+        </div>
+      </a>
+
+      <nav class="traza-topbar-nav" aria-label="Navegación del panel de dueño">
+        <a href="establecimientos.html" aria-current="page">Mis locales</a>
+        <a href="carta.html">Mi carta</a>
+        <a href="../login/dueno.html" class="traza-topbar-salir">Salir</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="traza-locales-main">
+    <!-- Encabezado de la vista -->
+    <header class="traza-locales-cabecera">
+      <div>
+        <h1>Mis establecimientos</h1>
+        <p>Gestiona tus bares y restaurantes o da de alta un nuevo local en T-Raza.</p>
+      </div>
+      <a href="#nuevo-establecimiento" class="traza-btn traza-btn-ir-form">+ Nuevo establecimiento</a>
+    </header>
+
+    <!-- Distribución principal: listado a la izquierda, formulario a la derecha en PC -->
+    <div class="traza-locales-layout">
+
+      <!-- Columna izquierda: Listado de establecimientos -->
+      <section class="traza-locales-lista" aria-labelledby="titulo-lista-locales">
+        <div class="traza-seccion-head">
+          <h2 id="titulo-lista-locales">Locales activos</h2>
+          <span class="traza-contador">2 establecimientos</span>
+        </div>
+
+        <div class="traza-locales-grid">
+          <!-- Tarjeta de ejemplo 1 -->
+          <article class="traza-local-card">
+            <div class="traza-toldo" aria-hidden="true"></div>
+
+            <div class="traza-local-body">
+              <div class="traza-local-meta">
+                <span class="traza-estado traza-estado--abierto">Abierto</span>
+                <span class="traza-categoria">Tapas · Terrazas</span>
+              </div>
+
+              <h3>La Esquina de T-Raza</h3>
+
+              <ul class="traza-local-datos">
+                <li><strong>Dirección:</strong> Calle de la Feria, Sevilla</li>
+                <li><strong>Horario:</strong> <time datetime="12:30">12:30</time> – <time datetime="00:00">00:00</time></li>
+              </ul>
+
+              <p class="traza-promo">Promo: 2x1 en Tapas Seleccionadas</p>
+
+              <footer class="traza-local-acciones">
+                <a href="carta.html" class="traza-btn">Gestionar carta</a>
+                <button type="button" class="traza-btn traza-btn--secundario">Editar datos</button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Tarjeta de ejemplo 2 -->
+          <article class="traza-local-card">
+            <div class="traza-toldo" aria-hidden="true"></div>
+
+            <div class="traza-local-body">
+              <div class="traza-local-meta">
+                <span class="traza-estado traza-estado--abierto">Abierto</span>
+                <span class="traza-categoria">Tradicional</span>
+              </div>
+
+              <h3>Bodega El Toldo</h3>
+
+              <ul class="traza-local-datos">
+                <li><strong>Dirección:</strong> Alameda de Hércules, 14, Sevilla</li>
+                <li><strong>Horario:</strong> <time datetime="13:00">13:00</time> – <time datetime="23:30">23:30</time></li>
+              </ul>
+
+              <p class="traza-promo">Promo: -20% en carta</p>
+
+              <footer class="traza-local-acciones">
+                <a href="carta.html" class="traza-btn">Gestionar carta</a>
+                <button type="button" class="traza-btn traza-btn--secundario">Editar datos</button>
+              </footer>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Columna derecha: Formulario de alta -->
+      <aside id="nuevo-establecimiento" class="traza-locales-form-panel" aria-labelledby="titulo-form-local">
+        <div class="traza-form-card">
+          <header class="traza-form-card-head">
+            <h2 id="titulo-form-local">Crear establecimiento</h2>
+            <p>Rellena la ficha básica para publicar tu local.</p>
+          </header>
+
+          <form class="traza-local-form" action="#" method="post">
+            <div class="traza-campo">
+              <label for="local-nombre">Nombre del establecimiento</label>
+              <input
+                type="text"
+                id="local-nombre"
+                name="nombre"
+                placeholder="Ej. Bar El Encuentro"
+                required
+              >
+            </div>
+
+            <div class="traza-campo">
+              <label for="local-direccion">Dirección</label>
+              <input
+                type="text"
+                id="local-direccion"
+                name="direccion"
+                placeholder="Ej. Calle de la Feria, 42, Sevilla"
+                required
+              >
+            </div>
+
+            <div class="traza-campo">
+              <label for="local-categoria">Categoría principal</label>
+              <select id="local-categoria" name="categoria" required>
+                <option value="">Selecciona una categoría</option>
+                <option value="tapas">Tapas</option>
+                <option value="terrazas">Terrazas</option>
+                <option value="tradicional">Cocina Tradicional</option>
+                <option value="hamburguesas">Hamburguesas</option>
+                <option value="vinoteca">Bodega / Vinoteca</option>
+              </select>
+            </div>
+
+            <fieldset class="traza-horario-grupo">
+              <legend>Horario habitual</legend>
+              <div class="traza-horario-grid">
+                <div class="traza-campo">
+                  <label for="local-apertura">Apertura</label>
+                  <input type="time" id="local-apertura" name="horaApertura" value="12:30" required>
+                </div>
+
+                <div class="traza-campo">
+                  <label for="local-cierre">Cierre</label>
+                  <input type="time" id="local-cierre" name="horaCierre" value="00:00" required>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="traza-campo">
+              <label for="local-promo">Promoción destacada (opcional)</label>
+              <input
+                type="text"
+                id="local-promo"
+                name="promocion"
+                placeholder="Ej. 2x1 en tapas seleccionadas"
+              >
+            </div>
+
+            <div class="traza-campo">
+              <label for="local-imagen">URL o archivo de portada (opcional)</label>
+              <input
+                type="url"
+                id="local-imagen"
+                name="imagenUrl"
+                placeholder="https://..."
+              >
+            </div>
+
+            <button type="submit" class="traza-btn">Guardar establecimiento</button>
+          </form>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+</body>
+</html>
