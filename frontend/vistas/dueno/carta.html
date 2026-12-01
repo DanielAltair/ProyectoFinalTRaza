@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Carta | Panel T-Raza</title>
+  <link rel="stylesheet" href="../../css/shared/comun.css">
+  <link rel="stylesheet" href="../../css/dueno/carta.css">
+  
+</head>
+<body class="traza-panel-page">
+
+  <!-- Cabecera común del panel de comercio -->
+  <header class="traza-topbar">
+    <div class="traza-topbar-inner">
+      <a href="establecimientos.html" class="traza-topbar-marca">
+        <img
+          src="../../img/logo-traza.jpg"
+          alt="T-Raza"
+          width="44"
+          height="44"
+          class="traza-topbar-logo"
+        >
+        <div>
+          <span class="traza-topbar-nombre">T-Raza</span>
+          <span class="traza-topbar-sub">Panel de Comercio</span>
+        </div>
+      </a>
+
+      <nav class="traza-topbar-nav" aria-label="Navegación del panel de dueño">
+        <a href="establecimientos.html">Mis locales</a>
+        <a href="carta.html" aria-current="page">Mi carta</a>
+        <a href="../login/dueno.html" class="traza-topbar-salir">Salir</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="traza-carta-main">
+    <!-- Cabecera del establecimiento seleccionado -->
+    <header class="traza-carta-cabecera">
+      <div>
+        <p class="traza-carta-migas">
+          <a href="establecimientos.html">Mis establecimientos</a> / La Esquina de T-Raza
+        </p>
+        <h1>Edición de carta en vivo</h1>
+        <p>Añade platos, ajusta gramajes y activa o pausa su disponibilidad al instante.</p>
+      </div>
+      <a href="#nuevo-plato" class="traza-btn traza-btn-ir-form">+ Nuevo plato</a>
+    </header>
+
+    <!-- Filtros rápidos por categoría -->
+    <nav class="traza-filtros-carta" aria-label="Filtrar platos por categoría">
+      <button type="button" class="traza-filtro-pill is-active">Todos</button>
+      <button type="button" class="traza-filtro-pill">Entrantes</button>
+      <button type="button" class="traza-filtro-pill">Carnes</button>
+      <button type="button" class="traza-filtro-pill">Pescados</button>
+      <button type="button" class="traza-filtro-pill">Postres</button>
+      <button type="button" class="traza-filtro-pill">Bebidas</button>
+    </nav>
+
+    <!-- Layout principal: platos a la izquierda, editor a la derecha en PC -->
+    <div class="traza-carta-layout">
+
+      <!-- Columna izquierda: Listado de platos -->
+      <section class="traza-carta-lista" aria-labelledby="titulo-lista-platos">
+        <div class="traza-seccion-head">
+          <h2 id="titulo-lista-platos">Platos en carta</h2>
+          <span class="traza-contador">2 platos</span>
+        </div>
+
+        <div class="traza-platos-grid">
+          <!-- Plato de ejemplo 1 (Disponible) -->
+          <article class="traza-plato-card">
+            <div class="traza-toldo" aria-hidden="true"></div>
+
+            <div class="traza-plato-body">
+              <div class="traza-plato-meta">
+                <span class="traza-estado traza-estado--disponible">Disponible ahora</span>
+                <span class="traza-categoria">Carnes</span>
+              </div>
+
+              <h3>Solomillo al Pedro Ximénez</h3>
+
+              <ul class="traza-alergenos-lista" aria-label="Alérgenos del plato">
+                <li class="traza-alergeno-tag">Gluten</li>
+                <li class="traza-alergeno-tag">Lácteos</li>
+                <li class="traza-alergeno-tag">Sulfitos</li>
+              </ul>
+
+              <div class="traza-formatos-preview" aria-label="Formatos y precios">
+                <div class="traza-formato-box traza-formato-box--destacado">
+                  <span class="traza-formato-nombre">Tapa</span>
+                  <strong class="traza-formato-precio">4,50 €</strong>
+                  <span class="traza-formato-gramos">120 g</span>
+                </div>
+                <div class="traza-formato-box">
+                  <span class="traza-formato-nombre">Media</span>
+                  <strong class="traza-formato-precio">8,00 €</strong>
+                  <span class="traza-formato-gramos">200 g</span>
+                </div>
+                <div class="traza-formato-box">
+                  <span class="traza-formato-nombre">Ración</span>
+                  <strong class="traza-formato-precio">12,50 €</strong>
+                  <span class="traza-formato-gramos">280 g</span>
+                </div>
+              </div>
+
+              <footer class="traza-plato-acciones">
+                <button type="button" class="traza-btn">Editar plato</button>
+                <button type="button" class="traza-btn traza-btn--secundario">Marcar agotado</button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Plato de ejemplo 2 (Agotado) -->
+          <article class="traza-plato-card traza-plato-card--agotado">
+            <div class="traza-toldo" aria-hidden="true"></div>
+
+            <div class="traza-plato-body">
+              <div class="traza-plato-meta">
+                <span class="traza-estado traza-estado--agotado">Agotado hoy</span>
+                <span class="traza-categoria">Carnes</span>
+              </div>
+
+              <h3>Carrillada al Vino Tinto</h3>
+
+              <ul class="traza-alergenos-lista" aria-label="Alérgenos del plato">
+                <li class="traza-alergeno-tag">Gluten</li>
+                <li class="traza-alergeno-tag">Sulfitos</li>
+              </ul>
+
+              <div class="traza-formatos-preview" aria-label="Formatos y precios">
+                <div class="traza-formato-box">
+                  <span class="traza-formato-nombre">Tapa</span>
+                  <strong class="traza-formato-precio">4,50 €</strong>
+                  <span class="traza-formato-gramos">130 g</span>
+                </div>
+                <div class="traza-formato-box">
+                  <span class="traza-formato-nombre">Media</span>
+                  <strong class="traza-formato-precio">8,50 €</strong>
+                  <span class="traza-formato-gramos">220 g</span>
+                </div>
+                <div class="traza-formato-box">
+                  <span class="traza-formato-nombre">Ración</span>
+                  <strong class="traza-formato-precio">13,00 €</strong>
+                  <span class="traza-formato-gramos">300 g</span>
+                </div>
+              </div>
+
+              <footer class="traza-plato-acciones">
+                <button type="button" class="traza-btn">Editar plato</button>
+                <button type="button" class="traza-btn traza-btn--secundario">Activar en carta</button>
+              </footer>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Columna derecha: Formulario de creación / edición de plato -->
+      <aside id="nuevo-plato" class="traza-carta-form-panel" aria-labelledby="titulo-form-plato">
+        <div class="traza-form-card">
+          <div class="traza-toldo" aria-hidden="true"></div>
+
+          <div class="traza-form-card-inner">
+            <header class="traza-form-card-head">
+              <h2 id="titulo-form-plato">Crear / editar plato</h2>
+              <p>Los cambios se reflejan al momento en la carta del local.</p>
+            </header>
+
+            <form class="traza-plato-form" action="#" method="post">
+              <!-- Interruptor de disponibilidad -->
+              <div class="traza-switch-caja">
+                <label class="traza-switch-label" for="plato-disponible">
+                  <input
+                    type="checkbox"
+                    id="plato-disponible"
+                    name="disponible"
+                    class="traza-switch-input"
+                    checked
+                  >
+                  <span class="traza-switch-pista" aria-hidden="true"></span>
+                  <span class="traza-switch-texto">
+                    <small>Disponibilidad inmediata (Stock / Menaje)</small>
+                    <strong>Activo en carta</strong>
+                  </span>
+                </label>
+              </div>
+
+              <div class="traza-campo">
+                <label for="plato-nombre">Nombre del plato</label>
+                <input
+                  type="text"
+                  id="plato-nombre"
+                  name="nombre"
+                  placeholder="Ej. Solomillo al Pedro Ximénez"
+                  required
+                >
+              </div>
+
+              <div class="traza-campo">
+                <label for="plato-categoria">Categoría</label>
+                <select id="plato-categoria" name="categoria" required>
+                  <option value="">Selecciona una categoría</option>
+                  <option value="entrantes">Entrantes</option>
+                  <option value="carnes" selected>Carnes</option>
+                  <option value="pescados">Pescados</option>
+                  <option value="postres">Postres</option>
+                  <option value="bebidas">Bebidas</option>
+                </select>
+              </div>
+
+              <!-- Formatos y gramajes -->
+              <fieldset class="traza-grupo-form">
+                <legend>Formatos y gramajes</legend>
+
+                <div class="traza-formato-fila">
+                  <span class="traza-formato-etiqueta">Tapa</span>
+                  <div class="traza-campo">
+                    <label for="tapa-gramos">Gramos (g)</label>
+                    <input type="number" id="tapa-gramos" name="tapaGramos" min="0" step="10" placeholder="120">
+                  </div>
+                  <div class="traza-campo">
+                    <label for="tapa-precio">Precio (€)</label>
+                    <input type="number" id="tapa-precio" name="tapaPrecio" min="0" step="0.10" placeholder="4.50">
+                  </div>
+                </div>
+
+                <div class="traza-formato-fila">
+                  <span class="traza-formato-etiqueta">Media</span>
+                  <div class="traza-campo">
+                    <label for="media-gramos">Gramos (g)</label>
+                    <input type="number" id="media-gramos" name="mediaGramos" min="0" step="10" placeholder="200">
+                  </div>
+                  <div class="traza-campo">
+                    <label for="media-precio">Precio (€)</label>
+                    <input type="number" id="media-precio" name="mediaPrecio" min="0" step="0.10" placeholder="8.00">
+                  </div>
+                </div>
+
+                <div class="traza-formato-fila">
+                  <span class="traza-formato-etiqueta">Ración</span>
+                  <div class="traza-campo">
+                    <label for="racion-gramos">Gramos (g)</label>
+                    <input type="number" id="racion-gramos" name="racionGramos" min="0" step="10" placeholder="280">
+                  </div>
+                  <div class="traza-campo">
+                    <label for="racion-precio">Precio (€)</label>
+                    <input type="number" id="racion-precio" name="racionPrecio" min="0" step="0.10" placeholder="12.50">
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- Selector accesible de alérgenos -->
+              <fieldset class="traza-grupo-form">
+                <legend>Alérgenos</legend>
+                <div class="traza-alergenos-grid">
+                  <label class="traza-alergeno-check">
+                    <input type="checkbox" name="alergenos" value="gluten">
+                    <span>Gluten</span>
+                  </label>
+                  <label class="traza-alergeno-check">
+                    <input type="checkbox" name="alergenos" value="lacteos">
+                    <span>Lácteos</span>
+                  </label>
+                  <label class="traza-alergeno-check">
+                    <input type="checkbox" name="alergenos" value="huevo">
+                    <span>Huevo</span>
+                  </label>
+                  <label class="traza-alergeno-check">
+                    <input type="checkbox" name="alergenos" value="pescado">
+                    <span>Pescado</span>
+                  </label>
+                  <label class="traza-alergeno-check">
+                    <input type="checkbox" name="alergenos" value="frutos-secos">
+                    <span>Frutos secos</span>
+                  </label>
+                  <label class="traza-alergeno-check">
+                    <input type="checkbox" name="alergenos" value="sulfitos">
+                    <span>Sulfitos</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="traza-campo">
+                <label for="plato-imagen">URL de foto del plato (opcional)</label>
+                <input
+                  type="url"
+                  id="plato-imagen"
+                  name="imagenUrl"
+                  placeholder="https://..."
+                >
+              </div>
+
+              <button type="submit" class="traza-btn">Guardar y actualizar carta</button>
+            </form>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+<script src="../../js/carta.js" defer></script>
+</body>
+</html>

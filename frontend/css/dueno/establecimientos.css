@@ -1,0 +1,338 @@
+/* ===== Cabecera superior del panel ===== */
+.traza-topbar {
+  background-color: var(--traza-burdeos);
+  color: #ffffff;
+  border-bottom: 3px solid var(--traza-dorado);
+}
+
+.traza-topbar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.85rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.traza-topbar-marca {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.traza-topbar-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  object-fit: cover;
+}
+
+.traza-topbar-nombre {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.traza-topbar-sub {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--traza-dorado);
+}
+
+.traza-topbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.traza-topbar-nav a {
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--traza-radio-pill);
+  color: #f3e8e6;
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.traza-topbar-nav a:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.traza-topbar-nav a[aria-current="page"] {
+  background-color: #ffffff;
+  color: var(--traza-burdeos);
+  font-weight: 700;
+}
+
+.traza-topbar-nav .traza-topbar-salir {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* ===== Contenedor principal ===== */
+.traza-locales-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+.traza-locales-cabecera {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.traza-locales-cabecera h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.65rem;
+  color: var(--traza-burdeos);
+}
+
+.traza-locales-cabecera p {
+  margin: 0;
+  color: var(--traza-texto-suave);
+}
+
+.traza-btn-ir-form {
+  width: auto;
+  align-self: flex-start;
+}
+
+/* ===== Layout Mobile-First ===== */
+.traza-locales-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.traza-seccion-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.traza-seccion-head h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--traza-texto);
+}
+
+.traza-contador {
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--traza-radio-pill);
+  background-color: var(--traza-piedra);
+  color: var(--traza-burdeos);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* ===== Rejilla y tarjetas de establecimiento ===== */
+.traza-locales-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.traza-local-card {
+  background-color: var(--traza-tarjeta);
+  border: 1px solid var(--traza-piedra-borde);
+  border-radius: var(--traza-radio-card);
+  overflow: hidden;
+  box-shadow: var(--traza-sombra);
+  display: flex;
+  flex-direction: column;
+}
+
+.traza-local-body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  flex: 1;
+}
+
+.traza-local-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.traza-estado {
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--traza-radio-pill);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.traza-estado--abierto {
+  background-color: var(--traza-verde-fondo);
+  color: var(--traza-verde-texto);
+}
+
+.traza-categoria {
+  font-size: 0.82rem;
+  color: var(--traza-texto-suave);
+  font-weight: 600;
+}
+
+.traza-local-body h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--traza-burdeos);
+}
+
+.traza-local-datos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.92rem;
+  color: var(--traza-texto-suave);
+}
+
+.traza-local-datos strong {
+  color: var(--traza-texto);
+}
+
+.traza-promo {
+  margin: 0;
+  padding: 0.55rem 0.85rem;
+  border-radius: 10px;
+  background-color: #f3e9d2;
+  color: #4a3712;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.traza-local-acciones {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.6rem;
+}
+
+/* ===== Tarjeta del formulario de alta ===== */
+.traza-form-card {
+  background-color: var(--traza-tarjeta);
+  border: 1px solid var(--traza-piedra-borde);
+  border-radius: var(--traza-radio-card);
+  padding: 1.5rem;
+  box-shadow: var(--traza-sombra);
+}
+
+.traza-form-card-head h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.3rem;
+  color: var(--traza-burdeos);
+}
+
+.traza-form-card-head p {
+  margin: 0 0 1.25rem;
+  font-size: 0.92rem;
+  color: var(--traza-texto-suave);
+}
+
+.traza-local-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.traza-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.traza-campo label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--traza-texto);
+}
+
+.traza-campo input,
+.traza-campo select {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 1.5px solid var(--traza-piedra-borde);
+  border-radius: var(--traza-radio-input);
+  font-size: 0.96rem;
+  font-family: inherit;
+  color: var(--traza-texto);
+  background-color: var(--traza-tarjeta);
+}
+
+.traza-campo input:focus,
+.traza-campo select:focus {
+  border-color: var(--traza-burdeos);
+}
+
+.traza-horario-grupo {
+  margin: 0;
+  padding: 0.85rem;
+  border: 1px solid var(--traza-piedra-borde);
+  border-radius: var(--traza-radio-input);
+  background-color: var(--traza-fondo);
+}
+
+.traza-horario-grupo legend {
+  padding: 0 0.4rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--traza-burdeos);
+}
+
+.traza-horario-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+/* ===== Responsive: Tablet y Escritorio ===== */
+@media (min-width: 640px) {
+  .traza-locales-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .traza-local-acciones {
+    grid-template-columns: 1.2fr 1fr;
+  }
+}
+
+@media (min-width: 960px) {
+  .traza-locales-cabecera {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* En PC el formulario ya está visible a la derecha, ocultamos el botón ancla */
+  .traza-btn-ir-form {
+    display: none;
+  }
+
+  .traza-locales-layout {
+    grid-template-columns: 1.45fr 1fr;
+    gap: 2rem;
+  }
+
+  .traza-locales-form-panel {
+    position: sticky;
+    top: 1.5rem;
+  }
+}
