@@ -1,0 +1,557 @@
+/* ===== Cabecera superior del panel ===== */
+.traza-topbar {
+  background-color: var(--traza-burdeos);
+  color: #ffffff;
+  border-bottom: 3px solid var(--traza-dorado);
+}
+
+.traza-topbar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.85rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.traza-topbar-marca {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.traza-topbar-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  object-fit: cover;
+}
+
+.traza-topbar-nombre {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.traza-topbar-sub {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--traza-dorado);
+}
+
+.traza-topbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.traza-topbar-nav a {
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--traza-radio-pill);
+  color: #f3e8e6;
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.traza-topbar-nav a:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.traza-topbar-nav a[aria-current="page"] {
+  background-color: #ffffff;
+  color: var(--traza-burdeos);
+  font-weight: 700;
+}
+
+.traza-topbar-nav .traza-topbar-salir {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* ===== Contenedor principal y cabecera de vista ===== */
+.traza-carta-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+.traza-carta-cabecera {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.traza-carta-migas {
+  margin: 0 0 0.25rem;
+  font-size: 0.85rem;
+  color: var(--traza-texto-suave);
+}
+
+.traza-carta-migas a {
+  color: var(--traza-burdeos);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.traza-carta-migas a:hover {
+  text-decoration: underline;
+}
+
+.traza-carta-cabecera h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.65rem;
+  color: var(--traza-burdeos);
+}
+
+.traza-carta-cabecera p:last-child {
+  margin: 0;
+  color: var(--traza-texto-suave);
+}
+
+.traza-btn-ir-form {
+  width: auto;
+  align-self: flex-start;
+}
+
+/* ===== Barra de filtros por categoría ===== */
+.traza-filtros-carta {
+  display: flex;
+  gap: 0.55rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.traza-filtro-pill {
+  flex: 0 0 auto;
+  padding: 0.45rem 1rem;
+  border-radius: var(--traza-radio-pill);
+  border: 1px solid var(--traza-piedra-borde);
+  background-color: var(--traza-piedra);
+  color: var(--traza-texto);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.traza-filtro-pill:hover {
+  background-color: #e4dcd8;
+}
+
+.traza-filtro-pill.is-active {
+  background-color: var(--traza-burdeos);
+  border-color: var(--traza-burdeos);
+  color: #ffffff;
+}
+
+/* ===== Layout Mobile-First ===== */
+.traza-carta-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.traza-seccion-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.traza-seccion-head h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--traza-texto);
+}
+
+.traza-contador {
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--traza-radio-pill);
+  background-color: var(--traza-piedra);
+  color: var(--traza-burdeos);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* ===== Tarjetas de platos ===== */
+.traza-platos-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.traza-plato-card {
+  background-color: var(--traza-tarjeta);
+  border: 1px solid var(--traza-piedra-borde);
+  border-radius: var(--traza-radio-card);
+  overflow: hidden;
+  box-shadow: var(--traza-sombra);
+  display: flex;
+  flex-direction: column;
+}
+
+.traza-plato-card--agotado {
+  opacity: 0.82;
+}
+
+.traza-plato-body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  flex: 1;
+}
+
+.traza-plato-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.traza-estado {
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--traza-radio-pill);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.traza-estado--disponible {
+  background-color: var(--traza-verde-fondo);
+  color: var(--traza-verde-texto);
+}
+
+.traza-estado--agotado {
+  background-color: var(--traza-piedra);
+  color: var(--traza-texto-suave);
+}
+
+.traza-categoria {
+  font-size: 0.82rem;
+  color: var(--traza-texto-suave);
+  font-weight: 600;
+}
+
+.traza-plato-body h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--traza-burdeos);
+}
+
+/* Alérgenos en tarjeta */
+.traza-alergenos-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.traza-alergeno-tag {
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--traza-radio-pill);
+  background-color: #f6ede8;
+  border: 1px solid #e1cfc6;
+  color: var(--traza-burdeos);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* Cajas de Tapa / Media / Ración */
+.traza-formatos-preview {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.traza-formato-box {
+  padding: 0.55rem 0.4rem;
+  border-radius: 12px;
+  background-color: var(--traza-piedra);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.traza-formato-box--destacado {
+  background-color: var(--traza-burdeos);
+  color: #ffffff;
+}
+
+.traza-formato-nombre {
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.traza-formato-precio {
+  font-size: 0.95rem;
+}
+
+.traza-formato-gramos {
+  font-size: 0.74rem;
+  opacity: 0.8;
+}
+
+.traza-plato-acciones {
+  margin-top: auto;
+  padding-top: 0.4rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.6rem;
+}
+
+/* ===== Panel del formulario (Edición de Carta) ===== */
+.traza-form-card {
+  background-color: var(--traza-tarjeta);
+  border: 1px solid var(--traza-piedra-borde);
+  border-radius: var(--traza-radio-card);
+  overflow: hidden;
+  box-shadow: var(--traza-sombra);
+}
+
+.traza-form-card-inner {
+  padding: 1.5rem;
+}
+
+.traza-form-card-head h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.3rem;
+  color: var(--traza-burdeos);
+}
+
+.traza-form-card-head p {
+  margin: 0 0 1.25rem;
+  font-size: 0.92rem;
+  color: var(--traza-texto-suave);
+}
+
+.traza-plato-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+/* Interruptor de disponibilidad (estilo boceto) */
+.traza-switch-caja {
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background-color: var(--traza-piedra);
+  border: 1px solid var(--traza-piedra-borde);
+}
+
+.traza-switch-label {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  cursor: pointer;
+}
+
+.traza-switch-input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.traza-switch-pista {
+  position: relative;
+  flex: 0 0 46px;
+  height: 26px;
+  border-radius: var(--traza-radio-pill);
+  background-color: #b5a7a3;
+  transition: background-color 0.2s ease;
+}
+
+.traza-switch-pista::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  transition: transform 0.2s ease;
+}
+
+.traza-switch-input:checked + .traza-switch-pista {
+  background-color: #267c41;
+}
+
+.traza-switch-input:checked + .traza-switch-pista::after {
+  transform: translateX(20px);
+}
+
+.traza-switch-input:focus-visible + .traza-switch-pista {
+  outline: 3px solid var(--traza-burdeos);
+  outline-offset: 2px;
+}
+
+.traza-switch-texto {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.traza-switch-texto small {
+  font-size: 0.78rem;
+  color: var(--traza-texto-suave);
+}
+
+.traza-switch-texto strong {
+  font-size: 0.94rem;
+  color: var(--traza-texto);
+}
+
+/* Campos generales */
+.traza-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.traza-campo label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--traza-texto);
+}
+
+.traza-campo input,
+.traza-campo select {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 1.5px solid var(--traza-piedra-borde);
+  border-radius: var(--traza-radio-input);
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--traza-texto);
+  background-color: var(--traza-tarjeta);
+}
+
+.traza-campo input:focus,
+.traza-campo select:focus {
+  border-color: var(--traza-burdeos);
+}
+
+/* Fieldsets (Formatos y Alérgenos) */
+.traza-grupo-form {
+  margin: 0;
+  padding: 0.9rem;
+  border: 1px solid var(--traza-piedra-borde);
+  border-radius: var(--traza-radio-input);
+  background-color: var(--traza-fondo);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.traza-grupo-form legend {
+  padding: 0 0.4rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--traza-burdeos);
+}
+
+.traza-formato-fila {
+  display: grid;
+  grid-template-columns: 58px 1fr 1fr;
+  gap: 0.6rem;
+  align-items: end;
+}
+
+.traza-formato-etiqueta {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--traza-burdeos);
+  padding-bottom: 0.65rem;
+}
+
+/* Checkboxes de alérgenos tipo píldora */
+.traza-alergenos-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.traza-alergeno-check {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.traza-alergeno-check input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.traza-alergeno-check span {
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--traza-radio-pill);
+  border: 1.5px solid var(--traza-piedra-borde);
+  background-color: var(--traza-tarjeta);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--traza-texto-suave);
+  transition: all 0.15s ease;
+}
+
+.traza-alergeno-check input:checked + span {
+  background-color: var(--traza-burdeos);
+  border-color: var(--traza-burdeos);
+  color: #ffffff;
+}
+
+.traza-alergeno-check input:focus-visible + span {
+  outline: 3px solid var(--traza-burdeos);
+  outline-offset: 2px;
+}
+
+/* ===== Responsive: Tablet y Escritorio ===== */
+@media (min-width: 640px) {
+  .traza-platos-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .traza-plato-acciones {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 960px) {
+  .traza-carta-cabecera {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .traza-btn-ir-form {
+    display: none;
+  }
+
+  .traza-carta-layout {
+    grid-template-columns: 1.35fr 1fr;
+    gap: 2rem;
+  }
+
+  .traza-carta-form-panel {
+    position: sticky;
+    top: 1.5rem;
+  }
+}
