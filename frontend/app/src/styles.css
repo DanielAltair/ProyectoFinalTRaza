@@ -1,0 +1,140 @@
+
+/* =========================================
+   T-RAZA - ESTILOS GLOBALES
+   ========================================= */
+
+/* 1. Variables globales */
+:root {
+  /* Colores principales */
+  --traza-burdeos: #4e1414;
+  --traza-burdeos-hover: #380d0d;
+  --traza-burdeos-suave: #6c2424;
+
+  --traza-piedra: #efeae7;
+  --traza-piedra-borde: #d5c9c5;
+
+  --traza-fondo: #faf8f6;
+  --traza-tarjeta: #ffffff;
+
+  --traza-texto: #241616;
+  --traza-texto-suave: #685856;
+
+  --traza-dorado: #d3bd92;
+
+  --traza-verde-fondo: #d7f1df;
+  --traza-verde-texto: #195f30;
+
+  --traza-error: #b42318;
+
+  /* Bordes y geometría */
+  --traza-radio-card: 18px;
+  --traza-radio-input: 10px;
+  --traza-radio-pill: 999px;
+
+  /* Sombras */
+  --traza-sombra: 0 8px 24px rgba(78, 20, 20, 0.08);
+
+  /* Tipografía */
+  --traza-fuente: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* 2. Configuración general */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--traza-fuente);
+  color: var(--traza-texto);
+  background-color: var(--traza-fondo);
+  line-height: 1.5;
+}
+
+/* 3. Imágenes */
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* 4. Elementos de formulario */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* 5. Accesibilidad: foco visible */
+:focus-visible {
+  outline: 3px solid var(--traza-burdeos);
+  outline-offset: 2px;
+}
+
+/* 6. Botón principal */
+.traza-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+
+  width: 100%;
+  padding: 0.85rem 1.4rem;
+
+  border: none;
+  border-radius: var(--traza-radio-pill);
+
+  background-color: var(--traza-burdeos);
+  color: #ffffff;
+
+  font-size: 1rem;
+  font-weight: 600;
+
+  cursor: pointer;
+  text-decoration: none;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease;
+}
+
+.traza-btn:hover {
+  background-color: var(--traza-burdeos-hover);
+}
+
+.traza-btn:active {
+  transform: scale(0.99);
+}
+
+/* 7. Botón secundario */
+.traza-btn--secundario {
+  background-color: var(--traza-piedra);
+  color: var(--traza-burdeos);
+  border: 1px solid var(--traza-piedra-borde);
+}
+
+.traza-btn--secundario:hover {
+  background-color: #e4dcd8;
+}
+
+/* 8. Decoración: toldo T-RAZA */
+.traza-toldo {
+  height: 18px;
+
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--traza-burdeos) 0 24px,
+    var(--traza-piedra) 24px 48px
+  );
+
+  border-bottom: 2px solid var(--traza-burdeos);
+}

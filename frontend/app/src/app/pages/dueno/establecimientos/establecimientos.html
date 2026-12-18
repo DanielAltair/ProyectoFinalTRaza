@@ -1,0 +1,202 @@
+
+<header class="traza-topbar">
+  <div class="traza-marca">
+    <img src="/logo-traza.jpg" alt="Logo T-Raza">
+    <div>
+      <strong>T-RAZA</strong>
+      <span>Panel de Dueño</span>
+    </div>
+  </div>
+
+  <nav>
+    <a routerLink="/dueno/establecimientos">Establecimientos</a>
+    <a routerLink="/dueno/carta">Mi carta</a>
+    <a routerLink="/login">Cerrar sesión</a>
+  </nav>
+</header>
+
+<main class="traza-locales-main">
+
+  <section class="traza-locales-cabecera">
+    <div>
+      <p class="traza-toldo">MI NEGOCIO</p>
+      <h1>Mis establecimientos</h1>
+      <p>Gestiona los establecimientos de tu negocio.</p>
+    </div>
+
+    <button
+      type="button"
+      class="traza-btn"
+      (click)="abrirFormulario()">
+      Nuevo establecimiento
+    </button>
+  </section>
+
+  <section class="traza-locales-resumen">
+    <h2>Mis locales</h2>
+
+    <span class="traza-contador">
+      {{ establecimientos.length }}
+      {{ establecimientos.length === 1 ? 'local' : 'locales' }}
+    </span>
+  </section>
+
+  <section class="traza-locales-grid">
+
+    @for (local of establecimientos; track local.id) {
+      <article class="traza-local-card">
+
+        <div class="traza-toldo"></div>
+
+        <div class="traza-local-body">
+
+          <div class="traza-local-meta">
+            <span class="traza-estado traza-estado--abierto">
+              Abierto ahora
+            </span>
+
+            <span class="traza-categoria">
+              {{ local.categoria }}
+            </span>
+          </div>
+
+          <h3>{{ local.nombre }}</h3>
+
+          <p class="traza-local-dir">
+            {{ local.direccion }}
+          </p>
+
+          <p class="traza-local-horario">
+            Horario: {{ local.horaApertura }} – {{ local.horaCierre }}
+          </p>
+
+          @if (local.promocion) {
+            <p class="traza-local-promo">
+              {{ local.promocion }}
+            </p>
+          }
+
+          <footer class="traza-local-acciones">
+
+            <button
+              type="button"
+              class="traza-btn"
+              (click)="editarEstablecimiento(local)">
+              Editar
+            </button>
+
+            <a
+              routerLink="/dueno/carta"
+              class="traza-btn"
+              (click)="seleccionarEstablecimiento(local)">
+              Gestionar carta
+            </a>
+
+          </footer>
+
+        </div>
+      </article>
+    } @empty {
+      <p>No tienes establecimientos todavía.</p>
+    }
+
+  </section>
+
+  @if (mostrarFormulario) {
+    <section class="traza-formulario" id="nuevo-establecimiento">
+
+      <h2>
+        {{ editando ? 'Editar establecimiento' : 'Nuevo establecimiento' }}
+      </h2>
+
+      <form
+        [formGroup]="formulario"
+        (ngSubmit)="guardarEstablecimiento()"
+        novalidate>
+
+        <label for="nombre">Nombre del establecimiento *</label>
+        <input
+          id="nombre"
+          type="text"
+          formControlName="nombre">
+
+        @if (formulario.controls.nombre.touched && formulario.controls.nombre.invalid) {
+          <small>Introduce el nombre del establecimiento.</small>
+        }
+
+        <label for="direccion">Dirección *</label>
+        <input
+          id="direccion"
+          type="text"
+          formControlName="direccion">
+
+        @if (formulario.controls.direccion.touched && formulario.controls.direccion.invalid) {
+          <small>Introduce la dirección.</small>
+        }
+
+        <label for="categoria">Categoría *</label>
+        <select id="categoria" formControlName="categoria">
+          <option value="">Selecciona una categoría</option>
+          <option value="Tapas">Tapas</option>
+          <option value="Terrazas">Terrazas</option>
+          <option value="Cocina Tradicional">Cocina Tradicional</option>
+          <option value="Hamburguesas">Hamburguesas</option>
+          <option value="Bodega/Vinoteca">Bodega/Vinoteca</option>
+        </select>
+
+        @if (formulario.controls.categoria.touched && formulario.controls.categoria.invalid) {
+          <small>Selecciona una categoría.</small>
+        }
+
+        <label for="horaApertura">Hora de apertura *</label>
+        <input
+          id="horaApertura"
+          type="time"
+          formControlName="horaApertura">
+
+        <label for="horaCierre">Hora de cierre *</label>
+        <input
+          id="horaCierre"
+          type="time"
+          formControlName="horaCierre">
+
+        <label for="promocion">Promoción</label>
+        <input
+          id="promocion"
+          type="text"
+          formControlName="promocion">
+
+        <label for="imagenUrl">URL de imagen</label>
+        <input
+          id="imagenUrl"
+          type="text"
+          formControlName="imagenUrl">
+
+        @if (mensaje) {
+          <p
+            aria-live="polite"
+            [style.color]="esExito ? '#1f6f3b' : '#8b1e1a'">
+            {{ mensaje }}
+          </p>
+        }
+
+        <div class="traza-local-acciones">
+
+          <button type="submit" class="traza-btn">
+            {{ editando ? 'Guardar cambios' : 'Crear establecimiento' }}
+          </button>
+
+          <button
+            type="button"
+            class="traza-btn traza-btn-secundario"
+            (click)="cancelarEdicion()">
+            Cancelar
+          </button>
+
+        </div>
+
+      </form>
+    </section>
+  }
+
+</main>

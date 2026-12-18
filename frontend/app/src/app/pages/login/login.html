@@ -1,0 +1,143 @@
+
+<main class="traza-login-page">
+  <div class="traza-login-contenedor">
+    <div class="traza-login-card">
+
+      <!-- Identidad visual -->
+      <section
+        class="traza-login-marca"
+        aria-label="Información de T-Raza"
+      >
+        <div class="traza-toldo" aria-hidden="true"></div>
+
+        <div class="traza-login-marca-contenido">
+
+          <img
+            src="logo-traza.jpg"
+            alt="Logotipo de T-Raza"
+            class="traza-login-logo"
+            width="96"
+            height="96"
+          >
+
+          <p class="traza-login-badge">Panel de Comercio</p>
+
+          <h1>Gestiona tus locales y tu carta en vivo</h1>
+
+          <p class="traza-login-desc">
+            Actualiza disponibilidad, formatos y establecimientos
+            al instante desde el móvil o el ordenador.
+          </p>
+
+        </div>
+      </section>
+
+      <!-- Formulario de acceso -->
+      <section
+        class="traza-login-form-bloque"
+        aria-labelledby="titulo-login"
+      >
+
+        <header class="traza-login-form-header">
+          <h2 id="titulo-login">Iniciar sesión</h2>
+
+          <p>Accede con tu cuenta de propietario de T-Raza.</p>
+        </header>
+
+        <form
+          class="traza-form"
+          [formGroup]="formulario"
+          (ngSubmit)="iniciarSesion()"
+          novalidate
+        >
+
+          <!-- Correo electrónico -->
+          <div class="traza-campo">
+
+            <label for="login-email">
+              Correo electrónico
+            </label>
+
+            <input
+              type="email"
+              id="login-email"
+              name="email"
+              formControlName="email"
+              placeholder="dueno@tuesquina.es"
+              autocomplete="email"
+            >
+
+            @if (
+              formulario.controls.email.touched &&
+              formulario.controls.email.invalid
+            ) {
+              <small>
+                Introduce un correo electrónico válido.
+              </small>
+            }
+
+          </div>
+
+          <!-- Contraseña -->
+          <div class="traza-campo">
+
+            <label for="login-password">
+              Contraseña
+            </label>
+
+            <input
+              type="password"
+              id="login-password"
+              name="password"
+              formControlName="password"
+              placeholder="Introduce tu contraseña"
+              autocomplete="current-password"
+            >
+
+            @if (
+              formulario.controls.password.touched &&
+              formulario.controls.password.invalid
+            ) {
+              <small>
+                La contraseña debe tener al menos 4 caracteres.
+              </small>
+            }
+
+          </div>
+
+          <!-- Mensaje de error -->
+          @if (mensajeError) {
+            <div
+              class="traza-alerta-error"
+              role="alert"
+              aria-live="polite"
+            >
+              {{ mensajeError }}
+            </div>
+          }
+
+          <!-- Botón de acceso -->
+          <button
+            type="submit"
+            class="traza-btn"
+          >
+            Entrar al Panel
+          </button>
+
+        </form>
+
+        <!-- Pie del formulario -->
+        <footer class="traza-login-pie">
+          <p>
+            ¿Aún no has registrado tu negocio?
+            <a href="#">
+              Solicitar alta de comercio
+            </a>
+          </p>
+        </footer>
+
+      </section>
+
+    </div>
+  </div>
+</main>

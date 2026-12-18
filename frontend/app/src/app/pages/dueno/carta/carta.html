@@ -1,0 +1,304 @@
+
+<header class="traza-topbar">
+  <div class="traza-topbar-inner">
+    <a routerLink="/dueno/establecimientos" class="traza-topbar-marca">
+      <img
+        src="/logo-traza.jpg"
+        alt="T-Raza"
+        width="44"
+        height="44"
+        class="traza-topbar-logo">
+      <div>
+        <span class="traza-topbar-nombre">T-Raza</span>
+        <span class="traza-topbar-sub">Panel de Dueño</span>
+      </div>
+    </a>
+
+    <nav class="traza-topbar-nav" aria-label="Navegación del panel de dueño">
+      <a routerLink="/dueno/establecimientos">Mis locales</a>
+      <a routerLink="/dueno/carta" aria-current="page">Mi carta</a>
+      <a routerLink="/login" class="traza-topbar-salir">Salir</a>
+    </nav>
+  </div>
+</header>
+
+<main class="traza-carta-main">
+
+  <header class="traza-carta-cabecera">
+    <div>
+      <p class="traza-carta-migas">
+        <a routerLink="/dueno/establecimientos">Mis establecimientos</a>
+        / {{ nombreLocal }}
+      </p>
+
+      <h1>Edición de carta en vivo</h1>
+      <p>Añade platos, ajusta gramajes y activa o pausa su disponibilidad al instante.</p>
+    </div>
+
+    <a href="#nuevo-plato" class="traza-btn traza-btn-ir-form">
+      + Nuevo plato
+    </a>
+  </header>
+
+  <!-- Filtros por categoría -->
+  <nav class="traza-filtros-carta" aria-label="Filtrar platos por categoría">
+    @for (categoria of categorias; track categoria) {
+      <button
+        type="button"
+        class="traza-filtro-pill"
+        [class.is-active]="categoriaActiva === categoria"
+        (click)="aplicarFiltro(categoria)">
+        {{ categoria }}
+      </button>
+    }
+  </nav>
+
+  <div class="traza-carta-layout">
+
+    <!-- Listado de platos -->
+    <section class="traza-carta-lista" aria-labelledby="titulo-lista-platos">
+
+      <div class="traza-seccion-head">
+        <h2 id="titulo-lista-platos">Platos en carta</h2>
+
+        <span class="traza-contador">
+          {{ platosFiltrados.length }}
+          {{ platosFiltrados.length === 1 ? 'plato' : 'platos' }}
+        </span>
+      </div>
+
+      <div class="traza-platos-grid">
+
+        @for (plato of platosFiltrados; track plato.id) {
+          <article
+            class="traza-plato-card"
+            [class.traza-plato-card--agotado]="!plato.disponible">
+
+            <div class="traza-toldo" aria-hidden="true"></div>
+
+            <div class="traza-plato-body">
+
+              <div class="traza-plato-meta">
+                <span
+                  class="traza-estado"
+                  [class.traza-estado--disponible]="plato.disponible"
+                  [class.traza-estado--agotado]="!plato.disponible">
+                  {{ plato.disponible ? 'Disponible ahora' : 'Agotado hoy' }}
+                </span>
+
+                <span class="traza-categoria">
+                  {{ plato.categoria }}
+                </span>
+              </div>
+
+              <h3>{{ plato.nombre }}</h3>
+
+              <ul class="traza-alergenos-lista" aria-label="Alérgenos del plato">
+                @if (plato.alergenos.length > 0) {
+                  @for (alergeno of plato.alergenos; track alergeno) {
+                    <li class="traza-alergeno-tag">{{ alergeno }}</li>
+                  }
+                } @else {
+                  <li class="traza-alergeno-tag">Sin alérgenos declarados</li>
+                }
+              </ul>
+
+              <div class="traza-formatos-preview" aria-label="Formatos y precios">
+                @for (formato of plato.formatos; track formato.nombre; let primero = $first) {
+                  <div
+                    class="traza-formato-box"
+                    [class.traza-formato-box--destacado]="primero">
+
+                    <span class="traza-formato-nombre">
+                      {{ formato.nombre }}
+                    </span>
+
+                    <strong class="traza-formato-precio">
+                      {{ formato.precio | number:'1.2-2' }} €
+                    </strong>
+
+                    <span class="traza-formato-gramos">
+                      {{ formato.gramos > 0 ? formato.gramos + ' g' : '—' }}
+                    </span>
+                  </div>
+                }
+              </div>
+
+              <footer class="traza-plato-acciones">
+                <button
+                  type="button"
+                  class="traza-btn"
+                  (click)="editarPlato(plato)">
+                  Editar plato
+                </button>
+
+                <button
+                  type="button"
+                  class="traza-btn traza-btn--secundario"
+                  (click)="alternarDisponibilidad(plato)">
+                  {{ plato.disponible ? 'Marcar agotado' : 'Activar en carta' }}
+                </button>
+              </footer>
+
+            </div>
+          </article>
+        } @empty {
+          <p>No hay platos en esta categoría.</p>
+        }
+
+      </div>
+    </section>
+
+    <!-- Formulario de creación y edición -->
+    <aside id="nuevo-plato" class="traza-carta-form-panel" aria-labelledby="titulo-form-plato">
+
+      <div class="traza-form-card">
+        <div class="traza-toldo" aria-hidden="true"></div>
+
+        <div class="traza-form-card-inner">
+
+          <header class="traza-form-card-head">
+            <h2 id="titulo-form-plato">
+              {{ editando ? 'Editar plato' : 'Crear nuevo plato' }}
+            </h2>
+            <p>Los cambios se reflejan al momento en la carta del local.</p>
+          </header>
+
+          <form class="traza-plato-form" (ngSubmit)="guardarPlato()" novalidate>
+
+            <!-- Disponibilidad -->
+            <div class="traza-switch-caja">
+              <label class="traza-switch-label" for="plato-disponible">
+                <input
+                  type="checkbox"
+                  id="plato-disponible"
+                  name="disponible"
+                  class="traza-switch-input"
+                  [(ngModel)]="formulario.disponible">
+
+                <span class="traza-switch-pista" aria-hidden="true"></span>
+
+                <span class="traza-switch-texto">
+                  <small>Disponibilidad inmediata (Stock / Menaje)</small>
+                  <strong>
+                    {{ formulario.disponible ? 'Activo en carta' : 'Agotado hoy' }}
+                  </strong>
+                </span>
+              </label>
+            </div>
+
+            <div class="traza-campo">
+              <label for="plato-nombre">Nombre del plato</label>
+              <input
+                type="text"
+                id="plato-nombre"
+                name="nombre"
+                [(ngModel)]="formulario.nombre"
+                placeholder="Ej. Solomillo al Pedro Ximénez">
+            </div>
+
+            <div class="traza-campo">
+              <label for="plato-categoria">Categoría</label>
+              <select
+                id="plato-categoria"
+                name="categoria"
+                [(ngModel)]="formulario.categoria">
+
+                <option value="">Selecciona una categoría</option>
+                <option value="Entrantes">Entrantes</option>
+                <option value="Carnes">Carnes</option>
+                <option value="Pescados">Pescados</option>
+                <option value="Postres">Postres</option>
+                <option value="Bebidas">Bebidas</option>
+              </select>
+            </div>
+
+            <!-- Formatos y gramajes -->
+            <fieldset class="traza-grupo-form">
+              <legend>Formatos y gramajes</legend>
+
+              @for (tipo of tiposFormato; track tipo.id) {
+                <div class="traza-formato-fila">
+                  <span class="traza-formato-etiqueta">{{ tipo.etiqueta }}</span>
+
+                  <div class="traza-campo">
+                    <label [for]="tipo.id + '-gramos'">Gramos (g)</label>
+                    <input
+                      type="number"
+                      [id]="tipo.id + '-gramos'"
+                      [name]="tipo.id + 'Gramos'"
+                      min="0"
+                      step="10"
+                      [(ngModel)]="formulario.formatos[tipo.id].gramos">
+                  </div>
+
+                  <div class="traza-campo">
+                    <label [for]="tipo.id + '-precio'">Precio (€)</label>
+                    <input
+                      type="number"
+                      [id]="tipo.id + '-precio'"
+                      [name]="tipo.id + 'Precio'"
+                      min="0"
+                      step="0.10"
+                      [(ngModel)]="formulario.formatos[tipo.id].precio">
+                  </div>
+                </div>
+              }
+            </fieldset>
+
+            <!-- Alérgenos -->
+            <fieldset class="traza-grupo-form">
+              <legend>Alérgenos</legend>
+
+              <div class="traza-alergenos-grid">
+                @for (alergeno of listaAlergenos; track alergeno.valor) {
+                  <label class="traza-alergeno-check">
+                    <input
+                      type="checkbox"
+                      [checked]="formulario.alergenos.includes(alergeno.nombre)"
+                      (change)="alternarAlergeno(alergeno.nombre, $event)">
+                    <span>{{ alergeno.nombre }}</span>
+                  </label>
+                }
+              </div>
+            </fieldset>
+
+            <div class="traza-campo">
+              <label for="plato-imagen">URL de foto del plato (opcional)</label>
+              <input
+                type="url"
+                id="plato-imagen"
+                name="imagenUrl"
+                [(ngModel)]="formulario.imagenUrl"
+                placeholder="https://...">
+            </div>
+
+            @if (mensaje) {
+              <p
+                aria-live="polite"
+                aria-atomic="true"
+                [style.color]="esExito ? '#1f6f3b' : '#8b1e1a'">
+                {{ mensaje }}
+              </p>
+            }
+
+            <button type="submit" class="traza-btn">
+              {{ editando ? 'Guardar cambios' : 'Guardar y actualizar carta' }}
+            </button>
+
+            @if (editando) {
+              <button
+                type="button"
+                class="traza-btn traza-btn--secundario"
+                (click)="cancelarEdicion()">
+                Cancelar edición
+              </button>
+            }
+
+          </form>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+</main>
