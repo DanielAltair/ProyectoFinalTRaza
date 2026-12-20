@@ -555,3 +555,52 @@
     top: 1.5rem;
   }
 }
+
+/* ===== Interruptor de disponibilidad dentro de cada plato ===== */
+
+.traza-switch-caja--plato {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 0.65rem 0.75rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.traza-switch-caja--plato .traza-switch-label {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  gap: 0.65rem;
+}
+
+.traza-switch-caja--plato .traza-switch-pista {
+  flex-shrink: 0;
+}
+
+.traza-switch-caja--plato .traza-switch-texto {
+  min-width: 0;
+}
+
+.traza-switch-caja--plato .traza-switch-texto small {
+  font-size: 0.72rem;
+}
+
+.traza-switch-caja--plato .traza-switch-texto strong {
+  font-size: 0.9rem;
+}
+
+/* Ajustes para móviles */
+@media (max-width: 639px) {
+  .traza-plato-acciones {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Ajustes para tablet y escritorio */
+@media (min-width: 640px) {
+  .traza-plato-acciones {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+}

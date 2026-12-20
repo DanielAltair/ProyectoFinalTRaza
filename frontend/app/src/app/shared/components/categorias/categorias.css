@@ -1,0 +1,39 @@
+
+.categorias-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 10px 0;
+  scrollbar-width: thin;
+}
+
+.categoria-btn {
+  flex-shrink: 0;
+  padding: 9px 18px;
+  border: 1px solid #dddddd;
+  border-radius: 20px;
+  background-color: #ffffff;
+  color: #333333;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.categoria-btn:hover {
+  border-color: #d97706;
+  color: #d97706;
+}
+
+.categoria-btn.activa {
+  background-color: #d97706;
+  border-color: #d97706;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.categoria-btn:focus-visible {
+  outline: 2px solid #92400e;
+  outline-offset: 3px;
+}

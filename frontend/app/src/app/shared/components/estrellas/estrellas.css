@@ -1,0 +1,40 @@
+
+.estrellas {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.estrella {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-size: 1.5rem;
+  color: #d1d5db;
+  cursor: default;
+  line-height: 1;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.estrella.activa {
+  color: #f59e0b;
+}
+
+.estrella:disabled {
+  opacity: 1;
+}
+
+.estrellas:has(.estrella:not(:disabled)) .estrella {
+  cursor: pointer;
+}
+
+.estrellas:has(.estrella:not(:disabled)) .estrella:hover {
+  transform: scale(1.15);
+}
+
+.puntuacion {
+  margin-left: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #374151;
+}

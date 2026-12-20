@@ -1,9 +1,26 @@
-import { Component } from '@angular/core';
+
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Categoria } from '../../../core/models/categoria';
 
 @Component({
-  imports: [],
   selector: 'app-categorias',
-  styleUrl: './categorias.css',
+  standalone: true,
+  imports: [],
   templateUrl: './categorias.html',
+  styleUrl: './categorias.css'
 })
-export class Categorias {}
+export class Categorias {
+
+  @Input() categorias: Categoria[] = [];
+
+  @Input() categoriaSeleccionada: number | null = null;
+
+  @Output() categoriaCambiada = new EventEmitter<number | null>();
+
+  /**
+   * Selecciona una categoría o muestra todas.
+   */
+  seleccionarCategoria(id: number | null): void {
+    this.categoriaCambiada.emit(id);
+  }
+}

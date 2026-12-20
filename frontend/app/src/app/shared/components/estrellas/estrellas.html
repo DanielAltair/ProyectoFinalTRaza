@@ -1,1 +1,22 @@
-<p>estrellas works!</p>
+
+<div class="estrellas">
+
+  @for (numero of [1, 2, 3, 4, 5]; track numero) {
+    <button
+      type="button"
+      class="estrella"
+      [class.activa]="estaRellena(numero)"
+      [disabled]="!editable"
+      [attr.aria-label]="'Valorar con ' + numero + ' estrellas'"
+      (click)="seleccionar(numero)">
+      ★
+    </button>
+  }
+
+  @if (!editable) {
+    <span class="puntuacion">
+      {{ puntuacion | number:'1.1-1' }}/5
+    </span>
+  }
+
+</div>

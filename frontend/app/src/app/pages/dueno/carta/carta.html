@@ -40,18 +40,12 @@
     </a>
   </header>
 
-  <!-- Filtros por categoría -->
-  <nav class="traza-filtros-carta" aria-label="Filtrar platos por categoría">
-    @for (categoria of categorias; track categoria) {
-      <button
-        type="button"
-        class="traza-filtro-pill"
-        [class.is-active]="categoriaActiva === categoria"
-        (click)="aplicarFiltro(categoria)">
-        {{ categoria }}
-      </button>
-    }
-  </nav>
+  <!-- Banner interactivo de categorías -->
+  <app-categorias
+    [categorias]="categorias"
+    [categoriaSeleccionada]="categoriaActiva"
+    (categoriaCambiada)="aplicarFiltro($event)">
+  </app-categorias>
 
   <div class="traza-carta-layout">
 
@@ -125,6 +119,7 @@
               </div>
 
               <footer class="traza-plato-acciones">
+
                 <button
                   type="button"
                   class="traza-btn"
@@ -132,12 +127,31 @@
                   Editar plato
                 </button>
 
-                <button
-                  type="button"
-                  class="traza-btn traza-btn--secundario"
-                  (click)="alternarDisponibilidad(plato)">
-                  {{ plato.disponible ? 'Marcar agotado' : 'Activar en carta' }}
-                </button>
+                <!-- Interruptor de disponibilidad -->
+                <div class="traza-switch-caja traza-switch-caja--plato">
+                  <label
+                    class="traza-switch-label"
+                    [for]="'disponibilidad-' + plato.id">
+
+                    <input
+                      type="checkbox"
+                      [id]="'disponibilidad-' + plato.id"
+                      class="traza-switch-input"
+                      [checked]="plato.disponible"
+                      (change)="alternarDisponibilidad(plato)">
+
+                    <span class="traza-switch-pista" aria-hidden="true"></span>
+
+                    <span class="traza-switch-texto">
+                      <small>Disponibilidad del plato</small>
+                      <strong>
+                        {{ plato.disponible ? 'Disponible' : 'Agotado' }}
+                      </strong>
+                    </span>
+
+                  </label>
+                </div>
+
               </footer>
 
             </div>
@@ -205,11 +219,11 @@
                 [(ngModel)]="formulario.categoria">
 
                 <option value="">Selecciona una categoría</option>
-                <option value="Entrantes">Entrantes</option>
-                <option value="Carnes">Carnes</option>
-                <option value="Pescados">Pescados</option>
-                <option value="Postres">Postres</option>
-                <option value="Bebidas">Bebidas</option>
+                @for (categoria of categorias; track categoria.id) {
+                  <option [value]="categoria.nombre">
+                    {{ categoria.nombre }}
+                  </option>
+                }
               </select>
             </div>
 

@@ -1,1 +1,22 @@
-<p>categorias works!</p>
+
+<div class="categorias-banner">
+
+  <button
+    type="button"
+    class="categoria-btn"
+    [class.activa]="categoriaSeleccionada === null"
+    (click)="seleccionarCategoria(null)">
+    Todas
+  </button>
+
+  @for (categoria of categorias; track categoria.id) {
+    <button
+      type="button"
+      class="categoria-btn"
+      [class.activa]="categoriaSeleccionada === categoria.id"
+      (click)="seleccionarCategoria(categoria.id)">
+      {{ categoria.nombre }}
+    </button>
+  }
+
+</div>

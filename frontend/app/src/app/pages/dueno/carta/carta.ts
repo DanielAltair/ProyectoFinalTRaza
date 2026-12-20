@@ -3,6 +3,7 @@ import { Component, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DecimalPipe } from '@angular/common';
 import { RouterLink, Router } from '@angular/router';
+import { Categorias } from '../../../shared/components/categorias/categorias';
 
 interface Formato {
   nombre: string;
@@ -44,7 +45,8 @@ interface FormularioPlato {
   imports: [
     FormsModule,
     DecimalPipe,
-    RouterLink
+    RouterLink,
+    Categorias
   ],
   templateUrl: './carta.html',
   styleUrl: './carta.css'
@@ -56,15 +58,14 @@ export class Carta implements OnInit {
   nombreLocal = 'Mi establecimiento';
 
   categorias = [
-    'Todos',
-    'Entrantes',
-    'Carnes',
-    'Pescados',
-    'Postres',
-    'Bebidas'
+    { id: 1, nombre: 'Entrantes' },
+    { id: 2, nombre: 'Carnes' },
+    { id: 3, nombre: 'Pescados' },
+    { id: 4, nombre: 'Postres' },
+    { id: 5, nombre: 'Bebidas' }
   ];
 
-  categoriaActiva = 'Todos';
+  categoriaActiva: number | null = null;
 
   tiposFormato = [
     { id: 'tapa' as const, etiqueta: 'Tapa' },
@@ -152,20 +153,24 @@ export class Carta implements OnInit {
    * Devuelve los platos correspondientes al filtro seleccionado.
    */
   get platosFiltrados(): Plato[] {
-    if (this.categoriaActiva === 'Todos') {
+    if (this.categoriaActiva === null) {
       return this.platos;
     }
 
+    const categoria = this.categorias.find(
+      c => c.id === this.categoriaActiva
+    );
+
     return this.platos.filter(
-      plato => plato.categoria === this.categoriaActiva
+      plato => plato.categoria === categoria?.nombre
     );
   }
 
   /**
    * Aplica el filtro por categoría.
    */
-  aplicarFiltro(categoria: string): void {
-    this.categoriaActiva = categoria;
+  aplicarFiltro(categoriaId: number | null): void {
+    this.categoriaActiva = categoriaId;
   }
 
   /**
